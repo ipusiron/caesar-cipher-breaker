@@ -17,6 +17,26 @@ test('英字0文字はnull、大小文字・記号はスコアに影響しない
     assert.equal(logic.chiSquared('aBc'), logic.chiSquared('A B!C123'));
 });
 
+test('大文字化でASCIIへ変わる非英字を頻度にも30字の判定にも数えない', () => {
+    for (const nonAscii of ['ß'.repeat(15), 'ﬃ'.repeat(10), 'ıſﬀﬁﬂﬄﬅﬆ']) {
+        assert.equal(logic.chiSquared(nonAscii), null);
+        assert.equal(logic.isChiReliable(nonAscii), false);
+        assert.equal(logic.chiSquared('aBc' + nonAscii), logic.chiSquared('ABC'));
+        assert.equal(logic.isChiReliable('a'.repeat(29) + nonAscii), false);
+        assert.equal(logic.isChiReliable('a'.repeat(30) + nonAscii), true);
+        assert.equal(logic.caesarDecrypt(nonAscii, 3), nonAscii);
+    }
+});
+
+test('非ASCIIを添えても全シフトのカイ二乗はASCII部分だけの場合と一致する', () => {
+    const ascii = 'KHOORMDSDQ';
+    const suffix = 'ßﬃıſ';
+    const plain = logic.rankShifts(ascii, new Set()).results;
+    const mixed = logic.rankShifts(ascii + suffix, new Set()).results;
+    assert.deepEqual(mixed.map(row => [row.shift, row.chiSquare]), plain.map(row => [row.shift, row.chiSquare]));
+    assert.ok(mixed.every(row => row.text.endsWith(suffix)));
+});
+
 for (const [length, reliable] of [[0, false], [29, false], [30, true], [86, true]]) {
     test(`信頼性境界: 英字${length}字=${reliable}`, () => {
         assert.equal(logic.isChiReliable('a'.repeat(length) + ' 日本語123😀'), reliable);

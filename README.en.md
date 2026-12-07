@@ -107,6 +107,7 @@ Served over HTTP, the tool fetches `wordlist.txt` and uses those words together 
 
 - Only English letters (A-Z, a-z) are shifted.
 - Digits, punctuation and spaces are passed through unchanged.
+- Candidate text preserves line breaks, repeated spaces and tabs. Long lines wrap on narrow screens.
 
 ### Word matching
 
@@ -192,7 +193,7 @@ E_c = n × f_c / 100
 χ² = Σ(c=A..Z) (O_c − E_c)² / E_c
 ```
 
-The frequency table matches the values in [chapter 1, figure 1.6 of *Wireless Communications Systems: An Introduction*, as published by Wiley](https://catalogimages.wiley.com/images/db/pdf/9781119419174.excerpt.pdf). The 26 values sum to 99.999% and are used as they are; only uppercased A-Z are counted. With no letters at all the score cannot be computed, and the tool says so instead of showing a number.
+The frequency table matches the values in [chapter 1, figure 1.6 of *Wireless Communications Systems: An Introduction*, as published by Wiley](https://catalogimages.wiley.com/images/db/pdf/9781119419174.excerpt.pdf). The 26 values sum to 99.999% and are used as they are. Only the original ASCII letters (A-Z, a-z) are extracted and then uppercased for counting. Characters such as `ß` and `ﬃ`, which expand into ASCII letters when uppercased, are excluded from both the frequencies and the 30-letter threshold. They remain unchanged in the decrypted text. With no ASCII letters at all the score cannot be computed, and the tool says so instead of showing a number.
 
 Across the 86 letters of the default text, key 3 scores 14.63 against 247.84 for the runner-up, key 15. Short texts give no such comfort. For the ten letters of `KHOORMDSDQ`, key 25 wins with 23.64 and the correct key 3 does not come first. Taking the first 15 to 86 letters of the default text, key 3 stayed first throughout, but that is an observation, not a guarantee. This is why fewer than 30 letters is flagged as unreliable.
 
