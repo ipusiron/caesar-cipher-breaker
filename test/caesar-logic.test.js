@@ -95,3 +95,13 @@ test('エクスポートは全26ブロック、shift=0から25までLF区切り'
     assert.equal(blocks[1], 'shift=1\nJGNNQ LCRCP');
     assert.equal(blocks[2], 'shift=2\nIFMMP KBQBO');
 });
+
+test('改行・連続空白・タブは復号とコピー出力の双方でそのまま保持する', () => {
+    const cipher = 'KHOOR\nMDSDQ  ZRUOG\t!';
+    const plain = 'HELLO\nJAPAN  WORLD\t!';
+    assert.equal(logic.caesarDecrypt(cipher, 3), plain);
+    assert.equal(logic.splitForHighlight(plain, combined).map(part => part.text).join(''), plain);
+    const blocks = logic.buildSemanticExport(cipher).split('\n\n');
+    assert.equal(blocks.length, 26);
+    assert.equal(blocks[3], 'shift=3\n' + plain);
+});

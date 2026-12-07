@@ -227,6 +227,10 @@ button:disabled {
     border-left-color: #28a745;
 }
 
+.result-text {
+    white-space: pre-wrap;
+}
+
 .second-candidate {
     background: var(--second-candidate-bg);
     border-left-color: #17a2b8;

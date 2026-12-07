@@ -45,7 +45,7 @@ function caesarEncrypt(text, shift) {
 }
 
 function chiSquared(text) {
-    const letters = text.toUpperCase().match(/[A-Z]/g) || [];
+    const letters = (text.match(/[A-Za-z]/g) || []).map(letter => letter.toUpperCase());
     if (letters.length === 0) return null;
     const counts = {};
     for (const letter of letters) counts[letter] = (counts[letter] || 0) + 1;
@@ -56,7 +56,7 @@ function chiSquared(text) {
 }
 
 function isChiReliable(text) {
-    return (text.toUpperCase().match(/[A-Z]/g) || []).length >= 30;
+    return (text.match(/[A-Za-z]/g) || []).length >= 30;
 }
 
 // 元の単語区切りと完全一致の規則を維持し、HTMLではなくセグメントを返す。

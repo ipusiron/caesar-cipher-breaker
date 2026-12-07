@@ -47,8 +47,8 @@ caesar-logic.jsはglobalThis.CaesarLogicとmodule.exportsに次を公開しま�
 - DEFAULT_WORDS：重複なしの165語
 - ENGLISH_FREQ：英語文字頻度26値（合計99.999%）
 - caesarDecrypt／caesarEncrypt：英字のみをシフトし、他の文字は保持
-- chiSquared：英語頻度とのカイ二乗。英字0文字ではnull
-- isChiReliable：英字30字以上でtrue
+- chiSquared：元のASCII英字（A-Z、a-z）だけを大文字化して集計するカイ二乗。英字0文字ではnull
+- isChiReliable：元のASCII英字が30字以上でtrue
 - splitForHighlight：textとisMatchを持つセグメント配列
 - countWordMatches：重複を除いたマッチ語数
 - rankShifts：25候補、上位3件のrank、words／chiのcriterion
@@ -62,6 +62,7 @@ setLanguageは保存してapplyし、languagechangeイベントを発火しま�
 
 main.jsのloadWordlistは読み込み中にボタンを無効化し、完了後に戻します。
 decryptとhighlightWordsはDOMを構築し、clearResultsで結果とコピーボタンを隠します。
+候補本文のresult-textは改行・連続空白をpre-wrapで保持し、狭い画面では折り返します。
 copyForSemanticRanking、showToast、initTheme、toggleTheme、updateThemeIconが画面操作を担当します。
 
 単語判定は大小文字を区別せず、同じ単語は1回だけ数えます。
@@ -74,6 +75,7 @@ copyForSemanticRanking、showToast、initTheme、toggleTheme、updateThemeIcon�
 - `KHOOR MDSDQ`は鍵3で`HELLO JAPAN`、`KHOORMDSDQ`は鍵3で`HELLOJAPAN`に戻る。
 - ただし空白なし短文のカイ二乗1位は鍵25である。この限界の期待値を変更しない。
 - 頻度表や期待値を変更する場合はテストを実行し、仕様と計算結果を確認する。
+- 頻度集計はASCII英字を抽出してから大文字化する。ßなど、大文字化でASCIIへ展開される非英字を数えない。
 - 暗号文を外部送信しない。ライブラリー、npm依存、CDNを追加しない。
 - DOM表示にinnerHTMLを使わず、textContentで文字列として扱う。
 - CSPにframe-ancestorsを書かない。metaでは無効である。

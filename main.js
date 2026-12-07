@@ -122,6 +122,7 @@ function renderResults(text) {
             div.classList.add(['top-candidate', 'second-candidate', 'third-candidate'][rankNum - 1]);
         }
         const plaintext = document.createElement('div');
+        plaintext.className = 'result-text';
         plaintext.appendChild(highlightWords(result.text));
         const wordCount = document.createElement('div');
         wordCount.className = 'word-count';
